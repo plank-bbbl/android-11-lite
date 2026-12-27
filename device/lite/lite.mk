@@ -1,28 +1,25 @@
-# Android 11 Lite product - extremely minimal
+# Android 11 Lite product - ONLY Launcher + SystemUI, everything else cut
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_arm64.mk)
 PRODUCT_NAME := lite
 PRODUCT_DEVICE := lite
 PRODUCT_BRAND := Android
 PRODUCT_MODEL := Android 11 Lite
 PRODUCT_MANUFACTURER := plank-bbbl
-# Only essentials
+
+# User space + UI: desktop and status bar only
 PRODUCT_PACKAGES += \
     Launcher3QuickStep \
-    Settings \
-    SystemUI \
-    Phone \
-    Contacts \
-    Camera2 \
-    Gallery2 \
-    DeskClock \
-    DocumentsUI
-# Drop heavy stuff
+    SystemUI
+
+# Everything else removed
 PRODUCT_PACKAGES_REMOVE += \
-    MusicFX LiveWallpapers WallpaperPicker \
-    Email Exchange2 Calendar \
-    Browser QuickSearchBox \
-    PrintSpooler ManagedProvisioning \
-    EasterEgg BasicDreams PhotoTable
+    Settings Phone Contacts Camera2 Gallery2 DeskClock DocumentsUI \
+    MusicFX LiveWallpapers WallpaperPicker Email Exchange2 Calendar \
+    Browser QuickSearchBox PrintSpooler ManagedProvisioning \
+    EasterEgg BasicDreams PhotoTable \
+    Dialer MmsService TelephonyProvider \
+    FMRadio SoundRecorder Calculator
+
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.low_ram=true \
     ro.lmk.low=true \

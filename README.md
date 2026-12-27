@@ -12,9 +12,9 @@
 
 ## 这是什么
 
-基于 AOSP `android-11.0.0_r48` 的极度精简产品配置：只留启动必需的
-Launcher / Settings / SystemUI / 电话 / 相机等核心应用，砍掉 GMS、
-动态壁纸、邮件、日历、浏览器、打印、企业功能和大部分语言包。
+基于 AOSP `android-11.0.0_r48` 的极度精简产品配置：只保留用户空间 + UI：桌面（Launcher3QuickStep）和 SystemUI（状态栏），
+其它全砍——Settings、电话、相机、GMS、动态壁纸、邮件、日历、
+浏览器、打印、企业功能和大部分语言包全部移除。
 目标 system 镜像约 1GB，512MB RAM 可跑，低内存编译参数。
 
 ## 快速开始（演示程序，直接跑）

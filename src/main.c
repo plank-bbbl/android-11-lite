@@ -10,22 +10,29 @@ static void msleep(int ms){usleep(ms*1000);}
 int main(int argc,char**argv){
  int fast = argc>1 && strcmp(argv[1],"--fast")==0;
  printf("\033[2J\033[H");
- printf("========================================\n");
- printf("        Android 11 Lite\n");
- printf("   Extremely minimal. Boots. Shows.\n");
- printf("========================================\n\n");
- const char *steps[]={"kernel","init","surfaceflinger","zygote","launcher"};
- for(int i=0;i<5;i++){
+ printf("Android 11 Lite booting...\n");
+ const char *steps[]={"kernel","init","surfaceflinger","zygote","SystemUI","Launcher3"};
+ for(int i=0;i<6;i++){
    printf("[boot] %-16s ",steps[i]); fflush(stdout);
-   if(!fast) msleep(300);
+   if(!fast) msleep(250);
    printf("OK\n");
  }
- printf("\n  +------------------------------+\n");
- printf("  |  Android 11 Lite             |\n");
- printf("  |  12:00                       |\n");
- printf("  |  [ Phone ] [ Msg ] [ Camera ]|\n");
- printf("  |  [ Files ] [ Set ] [ Clock ] |\n");
- printf("  +------------------------------+\n");
- printf("\nAndroid 11 Lite boot OK. Self-test passed.\n");
+ printf("\n");
+ printf("+----------------------------------+\n");
+ printf("| 12:00        SystemUI      [===] |\n");
+ printf("+----------------------------------+\n");
+ printf("|                                  |\n");
+ printf("|        Android 11 Lite           |\n");
+ printf("|                                  |\n");
+ printf("|   (o)        (o)        (o)      |\n");
+ printf("|  App        App        App       |\n");
+ printf("|                                  |\n");
+ printf("|   (o)        (o)        (o)      |\n");
+ printf("|  App        App        App       |\n");
+ printf("|                                  |\n");
+ printf("+----------------------------------+\n");
+ printf("|  <        O        []            |\n");
+ printf("+----------------------------------+\n");
+ printf("\nDesktop + SystemUI only. Boot OK.\n");
  return 0;
 }
