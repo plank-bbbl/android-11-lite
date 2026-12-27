@@ -1,0 +1,51 @@
+name: Build Android 11 Lite demo
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gcc -O2 -static -o android11lite-linux src/main.c
+          ./android11lite-linux --fast
+      - uses: actions/upload-artifact@v4
+        with: {name: android11lite-linux, path: android11lite-linux}
+  arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q ziglang
+          python3 -m ziglang cc -target aarch64-linux-musl -O2 -s -static -o android11lite-arm64 src/main.c
+          file android11lite-arm64
+      - uses: actions/upload-artifact@v4
+        with: {name: android11lite-arm64, path: android11lite-arm64}
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          gcc -O2 -static -o android11lite.exe src/main.c
+          .\android11lite.exe --fast
+      - uses: actions/upload-artifact@v4
+        with: {name: android11lite-windows, path: android11lite.exe}
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, arm64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: dist}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/android11lite-linux/android11lite-linux
+            dist/android11lite-arm64/android11lite-arm64
+            dist/android11lite-windows/android11lite.exe
+          generate_release_notes: true
